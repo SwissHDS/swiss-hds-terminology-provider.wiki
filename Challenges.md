@@ -53,7 +53,7 @@ The requirement of the $expand operation to expand a value set are:
 * For each compose.exclude, follow the same process as for compose.include, but remove codes from the expansion in step 3 instead of adding them.
 
 Note: 
-* Expansion may be recursive process. A value set may reference another value set with expansion, a.s.o.
+* Expansion may be recursive process. A value set may reference another value set with an expansion, a.s.o.
 * ValueSet.status and ValueSet.version from the initially value set resource shall be returned in the expanded value set.
 
 

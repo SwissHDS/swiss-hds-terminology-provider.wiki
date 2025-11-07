@@ -111,10 +111,7 @@ When value sets are expanded using the $expand operation, the expressions and al
 
 The expanded value set resource includes the same identification details of the value set. It optionally includes the definition of the value set (.compose). In addition, the expanded value set has an .expansion element which contains the codes from the value set expansion.
 
-TBD add simple examples before and after expansion
-
-
-The requirement of the $expand operation to expand a value set are: 
+The requirements for the $expand operation to expand a value set are: 
 
 **If the value set already has an expansion element:** Verify that the parameters associated with the [$expand](https://www.hl7.org/fhir/valueset-operation-expand.html) operation are consistent with the parameters recorded in the expansion. If the parameters are inconsistent, then either generate a new expansion, or, if there is no definition (.compose), return an error. Additional parameters may be applied to an existing expansion if the server has validated that the result will be the same as if the expansion was generated directly from the value set definition (e.g. text filter, designations included).
 
@@ -130,7 +127,9 @@ Note:
 * ValueSet.status and ValueSet.version from the initially value set resource shall be returned in the expanded value set.
 
 
+## Code Validation
 
+TBD
 
 
 

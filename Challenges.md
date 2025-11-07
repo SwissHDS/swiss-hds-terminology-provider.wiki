@@ -5,7 +5,7 @@ The happy server shall be used to serve
 - code systems 
 - concept maps
 
-In addition, it shall use the above resources during the validation of messages exchanged.  
+In addition, it shall use the above resources during the validation of messages.  
    
 
 ## Value Sets

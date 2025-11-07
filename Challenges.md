@@ -27,6 +27,12 @@ TBD add a simple example
 
 ## Value Set Expansion
 
+When value sets are expanded using the $expand operation, the expressions and algorithm declared in the value set are evaluated to create enumerated lists which codes listed explicitly.
+
+The expanded value set resource includes the same identification details of the value set. It optionally includes the definition of the value set (.compose). In addition, the expanded value set has an .expansion element which contains the codes from the value set expansion.
+
+TBD add simple examples before and after expansion
+
 
 
 

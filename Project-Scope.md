@@ -117,7 +117,7 @@ The requirements for the $expand operation to expand a value set are:
 
 **If the value set has no expansion element:**
 * Lookup the referenced code system with the correct version, evaluate the expression and algorithm and add the matching codes of the referenced code system to the result set. If many filters are present, process them in order and add the intersection of the matching codes to the result set. 
-* For codes listed in the expansion expression, select the valid and active codes add them to the result set (the parameters of the [$expand](https://www.hl7.org/fhir/valueset-operation-expand.html) operation may be used to control whether active codes are included).
+* For codes listed in the expansion expression, select the valid and active codes and add them to the result set (the parameters of the [$expand](https://www.hl7.org/fhir/valueset-operation-expand.html) operation may be used to control whether active codes are included).
 * Lookup the referenced value set by ValueSet.url, expand the value set using the [$expand](https://www.hl7.org/fhir/valueset-operations.html#expand) operation and add the result to the result set. 
 * Add the intersection of the result set from the code systems and all of the result sets from the value sets to the expansion element.
 * For each compose.exclude, follow the same process as for compose.include, but remove codes from the expansion in step 3 instead of adding them.
@@ -129,7 +129,7 @@ Note:
 
 ## Code Validation
 
-TBD
+When a code from a value set is validated and the value set is included in the request as reference to a value set stored in the terminology server, the referenced value set shall be expanded before validation. 
 
 
 

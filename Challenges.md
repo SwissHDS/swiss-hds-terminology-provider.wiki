@@ -26,9 +26,11 @@ Therefore intensionally defined value sets declare expressions and algorithms to
 
 The key benefit of intensionally defined value sets is that their expansion can be dynamically updated without changing the value set definition. This helps healthcare organisations keep current for example, when new drugs (and their associated codes) become available or codes for diseases and other clinical concepts are added.
 
-TBD Seems that .compose section of the value set declares the expressions and algorithm to expand 
-
 TBD add a simple example
+
+## Value Set Compose
+
+TBD
 
 ## Value Set Expansion
 
@@ -37,6 +39,25 @@ When value sets are expanded using the $expand operation, the expressions and al
 The expanded value set resource includes the same identification details of the value set. It optionally includes the definition of the value set (.compose). In addition, the expanded value set has an .expansion element which contains the codes from the value set expansion.
 
 TBD add simple examples before and after expansion
+
+
+The requirement of the $expand operation to expand a value set are: 
+
+**If the value set already has an expansion element:** Verify that the parameters associated with the [$expand](https://www.hl7.org/fhir/valueset-operation-expand.html) operation are consistent with the parameters recorded in the expansion. If the parameters are inconsistent, then either generate a new expansion, or, if there is no definition (.compose), return an error. Additional parameters may be applied to an existing expansion if the server has validated that the result will be the same as if the expansion was generated directly from the value set definition (e.g. text filter, designations included).
+
+**If the value set has no expansion element:**
+* Lookup the referenced code system with the correct version, evaluate the expression and algorithm and add the matching codes of the referenced code system to the result set. If many filters are present, process them in order and add the intersection of the matching codes to the result set. 
+* For codes listed in the expansion expression, select the valid and active codes add them to the result set (the parameters of the [$expand](https://www.hl7.org/fhir/valueset-operation-expand.html) operation may be used to control whether active codes are included).
+* Lookup the referenced value set by ValueSet.url, expand the value set using the [$expand](https://www.hl7.org/fhir/valueset-operations.html#expand) operation and add the result to the result set. 
+* Add the intersection of the result set from the code systems and all of the result sets from the value sets to the expansion element.
+* For each compose.exclude, follow the same process as for compose.include, but remove codes from the expansion in step 3 instead of adding them.
+
+Note: 
+* Expansion may be recursive process. A value set may reference another value set with expansion, a.s.o.
+* ValueSet.status and ValueSet.version from the initially value set resource shall be returned in the expanded value set.
+
+
+
 
 
 

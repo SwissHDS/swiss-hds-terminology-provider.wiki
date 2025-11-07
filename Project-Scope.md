@@ -1,11 +1,11 @@
 # Overview 
 
-The happy server shall be used to serve
-- value sets 
+The hapi server shall be extended to used to serve
 - code systems 
 - concept maps
+- value sets with compose and extension
 
-In addition, it shall use the above resources during the validation of messages.  
+In addition, it shall use the above resources during the validation of codes against value sets with compose and expansion.   
    
 
 ## Value Sets

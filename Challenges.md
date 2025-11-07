@@ -26,7 +26,85 @@ Therefore intensionally defined value sets declare expressions and algorithms to
 
 The key benefit of intensionally defined value sets is that their expansion can be dynamically updated without changing the value set definition. This helps healthcare organisations keep current for example, when new drugs (and their associated codes) become available or codes for diseases and other clinical concepts are added.
 
-TBD add a simple example
+```
+{
+  "resourceType" : "ValueSet",
+  "id" : "test-id",
+  ... omitted for brevity ...
+  "compose" : {
+    "include" : [{
+      "valueSet" : ["http://hl7.org/fhir/test/ValueSet/simple-filter-isa"]
+    }]
+  }
+}
+```
+
+Caption: A simple value set including all codes from a master value set.
+
+```
+{
+  "resourceType" : "ValueSet",
+  "id" : "test-id",
+  ... omitted for brevity ...
+  "compose" : {
+    "include" : [{
+      "system" : "http://hl7.org/fhir/test/CodeSystem/simple",
+      "filter" : [{
+        "property" : "code",
+        "op" : "regex",
+        "value" : "[^ \\t\\r\\n\\f]{4}[0-9]"
+      }]
+    }]
+  }
+}
+```
+
+Caption: A value set including all codes from a code system which match a regular expression. 
+
+**Remark:** 
+* Intensionally defined value sets are the standard way to define a value set which reference codes from code systems. 
+* Thus the [Swiss value sets](https://build.fhir.org/ig/hl7ch/ch-term/valuesets.html) are intensionally defined value sets, which must be expanded before a code can be validated against the value set.
+* But the [Swiss value sets](https://build.fhir.org/ig/hl7ch/ch-term/valuesets.html) only use the simple code references in the intensionally defined value sets.
+
+```
+{
+  "resourceType" : "ValueSet",
+  "id" : "treatmentreason",
+  ... omitted for brevity ...
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "64572001",
+        "display" : "Disease"
+      },
+      {
+        "code" : "55566008",
+        "display" : "Accident"
+      },
+      {
+        "code" : "77386006",
+        "display" : "Pregnancy"
+      },
+      {
+        "code" : "169443000",
+        "display" : "Prevention"
+      },
+      {
+        "code" : "276720006",
+        "display" : "Birth defect"
+      },
+      {
+        "code" : "261665006",
+        "display" : "Unknown"
+      }]
+    }]
+  }
+}
+```
+
+Caption: A Swiss value set including specific codes from snowed ct code system.
+     
 
 ## Value Set Compose
 

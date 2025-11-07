@@ -23,6 +23,8 @@ Therefore intensionally defined value sets declare expressions and algorithms to
 
 The key benefit of intensionally defined value sets is that their expansion can be dynamically updated without changing the value set definition. This helps healthcare organisations keep current for example, when new drugs (and their associated codes) become available or codes for diseases and other clinical concepts are added.
 
+TBD Seems that .compose section of the value set declares the expressions and algorithm to expand 
+
 TBD add a simple example
 
 ## Value Set Expansion

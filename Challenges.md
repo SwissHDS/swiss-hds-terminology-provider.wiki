@@ -104,11 +104,6 @@ Caption: A value set including all codes from a code system which match a regula
 ```
 
 Caption: A Swiss value set including specific codes from snowed ct code system.
-     
-
-## Value Set Compose
-
-TBD
 
 ## Value Set Expansion
 

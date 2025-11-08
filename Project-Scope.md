@@ -121,6 +121,141 @@ Note:
 * ValueSet.status and ValueSet.version from the initially value set resource shall be returned in the expanded value set.
 
 
+### Example
+
+The following example is taken from the [value set IG](https://build.fhir.org/valueset.html). It shows the output of an expansion of an intensionally defined value set. 
+
+´´´
+{
+  "resourceType" : "ValueSet",
+  "id" : "example-intensional",
+  ... omitted for brewity ...
+  "compose" : {
+    "include" : [{
+      "system" : "http://loinc.org",
+      "filter" : [{
+        "property" : "parent",
+        "op" : "=",
+        "value" : "LP382412-7"
+      }]
+    }],
+    "exclude" : [{
+      "system" : "http://loinc.org",
+      "concept" : [{
+        "code" : "5932-9",
+        "display" : "Cholesterol [Presence] in Blood by Test strip"
+      }]
+    }]
+  }
+}
+´´´
+
+Caption: The initial intensionally defined value set. 
+
+´´´
+{
+  "resourceType": "ValueSet",
+  "id": "example-expansion",
+  ... omitted for brewity ...
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "filter": [
+          {
+            "property": "parent",
+            "op": "=",
+            "value": "LP382412-7"
+          }
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-expansionSource",
+        "valueUri": "http://hl7.org/fhir/ValueSet/example"
+      }
+    ],
+    "identifier": "urn:uuid:42316ff8-2714-4680-9980-f37a6d1a71bc",
+    "timestamp": "2015-06-22T13:56:07Z",
+    "total": 8,
+    "offset": 0,
+    "parameter": [
+      {
+        "name": "version",
+        "valueString": "2.50"
+      }
+    ],
+    "property": [
+      {
+        "code": "PROPERTY",
+        "uri": "http://loinc.org/property/PROPERTY"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://loinc.org",
+        "version": "2.50",
+        "code": "14647-2",
+        "display": "Cholesterol [Moles/volume] in Serum or Plasma",
+        "property": [
+          {
+            "code": "PROPERTY",
+            "valueCode": "SCnc"
+          }
+        ]
+      },
+      {
+        "abstract": true,
+        "display": "Cholesterol codes",
+        "contains": [
+          {
+            "system": "http://loinc.org",
+            "version": "2.50",
+            "code": "2093-3",
+            "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+            "property": [
+              {
+                "code": "PROPERTY",
+                "valueCode": "SCnc"
+              }
+            ]
+          },
+          {
+            "system": "http://loinc.org",
+            "version": "2.50",
+            "code": "48620-9",
+            "display": "Cholesterol [Mass/volume] in Serum or Plasma ultracentrifugate",
+            "property": [
+              {
+                "code": "PROPERTY",
+                "valueCode": "MCnc"
+              }
+            ]
+          },
+          {
+            "system": "http://loinc.org",
+            "version": "2.50",
+            "code": "9342-7",
+            "display": "Cholesterol [Percentile]",
+            "property": [
+              {
+                "code": "PROPERTY",
+                "valueCode": "Prctl"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+´´´   
+
+Caption: The resulting value set after expansion. 
+
 ## Code Validation
 
 When a code from a value set is validated and the value set is included in the request as reference to a value set stored in the terminology server, the referenced value set shall be expanded before validation. 

@@ -16,7 +16,44 @@ A value set can be intensional or extensional defined.
 
 Extensional defined value sets, are enumerated lists of codes where each code is listed explicitly.
 
-TBD add a simple example
+```
+{
+  "resourceType" : "ValueSet",
+  "id" : "treatmentreason",
+  ... omitted for brevity ...
+  "compose" : {
+    "include" : [{
+      "system" : "http://snomed.info/sct",
+      "concept" : [{
+        "code" : "64572001",
+        "display" : "Disease"
+      },
+      {
+        "code" : "55566008",
+        "display" : "Accident"
+      },
+      {
+        "code" : "77386006",
+        "display" : "Pregnancy"
+      },
+      {
+        "code" : "169443000",
+        "display" : "Prevention"
+      },
+      {
+        "code" : "276720006",
+        "display" : "Birth defect"
+      },
+      {
+        "code" : "261665006",
+        "display" : "Unknown"
+      }]
+    }]
+  }
+}
+```
+
+Caption: A Swiss value set including specific codes from snowed ct code system.
 
 ### Intensionally defined
 
@@ -61,49 +98,6 @@ Caption: A simple value set including all codes from a master value set.
 
 Caption: A value set including all codes from a code system which match a regular expression. 
 
-**Remark:** 
-* Intensionally defined value sets are the standard way to define a value set which reference codes from code systems. 
-* Thus the [Swiss value sets](https://build.fhir.org/ig/hl7ch/ch-term/valuesets.html) are intensionally defined value sets, which must be expanded before a code can be validated against the value set.
-* But the [Swiss value sets](https://build.fhir.org/ig/hl7ch/ch-term/valuesets.html) only use the simple code references in the intensionally defined value sets.
-
-```
-{
-  "resourceType" : "ValueSet",
-  "id" : "treatmentreason",
-  ... omitted for brevity ...
-  "compose" : {
-    "include" : [{
-      "system" : "http://snomed.info/sct",
-      "concept" : [{
-        "code" : "64572001",
-        "display" : "Disease"
-      },
-      {
-        "code" : "55566008",
-        "display" : "Accident"
-      },
-      {
-        "code" : "77386006",
-        "display" : "Pregnancy"
-      },
-      {
-        "code" : "169443000",
-        "display" : "Prevention"
-      },
-      {
-        "code" : "276720006",
-        "display" : "Birth defect"
-      },
-      {
-        "code" : "261665006",
-        "display" : "Unknown"
-      }]
-    }]
-  }
-}
-```
-
-Caption: A Swiss value set including specific codes from snowed ct code system.
 
 ## Value Set Expansion
 

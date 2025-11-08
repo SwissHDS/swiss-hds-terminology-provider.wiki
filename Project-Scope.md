@@ -125,7 +125,7 @@ Note:
 
 The following example is taken from the [value set IG](https://build.fhir.org/valueset.html). It shows the output of an expansion of an intensionally defined value set. 
 
-´´´
+```
 {
   "resourceType" : "ValueSet",
   "id" : "example-intensional",
@@ -148,11 +148,11 @@ The following example is taken from the [value set IG](https://build.fhir.org/va
     }]
   }
 }
-´´´
+```
 
 Caption: The initial intensionally defined value set. 
 
-´´´
+```
 {
   "resourceType": "ValueSet",
   "id": "example-expansion",
@@ -252,7 +252,7 @@ Caption: The initial intensionally defined value set.
     ]
   }
 }
-´´´   
+```   
 
 Caption: The resulting value set after expansion. 
 

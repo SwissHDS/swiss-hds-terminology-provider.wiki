@@ -14,7 +14,7 @@ A value set can be intensional or extensional defined.
 
 ### Extensionally defined
 
-Extensional defined value sets, are enumerated lists of codes where each code is listed explicitly.
+Extensional defined value sets, are enumerated lists of codes where each code is listed explicitly. The validation of codes against extensionally defined value sets is simple and performed by verifying the code is contained in the referenced value set.
 
 ```
 {

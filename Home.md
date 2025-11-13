@@ -2,8 +2,8 @@ Welcome to SwissHDS Terminology-Provider-Service. This wiki includes relevant in
 
 | Section             | Description                                                                                        |
 | ------------------- | -------------------------------------------------------------------------------------------------- |
-| Project description | Short introduction into the current implementation approach by the FOPH.                           |
-| Use-Cases for Terminology Servers          | An overall overview which introduces the purpose and main use cases for an FHIR Terminology Server. |
-| FHIR Terminology Resources     | Introduction in Terminology Resources like CodeSystem, ValueSet, ConceptMap                       |
-| FHIR Terminology $operation     | Short overview of the main functionalities of a terminology server which are specified by FHIR.   |
+| [Project description](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/Project-Description) | Short introduction into the current implementation approach by the FOPH.                           |
+| [Use-Cases for Terminology Servers](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/Use%E2%80%90Cases-for-Terminology-Servers)          | An overall overview which introduces the purpose and main use cases for an FHIR Terminology Server. |
+| [FHIR Terminology Resources](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-Resources)    | Introduction in Terminology Resources like CodeSystem, ValueSet, ConceptMap                       |
+| [FHIR Terminology $operation](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-$operation)     | Short overview of the main functionalities of a terminology server which are specified by FHIR.   |
 

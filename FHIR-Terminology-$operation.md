@@ -1,14 +1,12 @@
-# FHIR Terminology $operation
-
-The following section will introduce the specified operations which can be executed against a terminology server. All functional requirements for the operations are defined in https://hl7.org/fhir/R5/terminology-service.html#operations. 
+The following section will introduce the specified operations which can be executed against a Terminology Server. All functional requirements for the operations are defined in https://hl7.org/fhir/terminology-service.html#operations. 
 
 This section shall explain each operation as comprehensive and yet as understandable as possible. Therefore, if you want to prefer to look into the official definition of the operation, feel free to use the link provided above. Otherwise, you can jump into each operation as mentioned below:
 
 ## CodeSystem Operations
-This page includes a description for all codesystem operations, including examples and supporting material. Before going through the listed operations, it's recommended to get familiar with the meaning of a CodeSystem in FHIR.     
+This section includes a description for all Codesystem Operations, including examples and supporting material. Before going through the listed operations, it's recommended to get familiar with the meaning of a CodeSystem in FHIR.     
 Please find the definition here: https://hl7.org/fhir/codesystem.html
 
-### Operation: lookup.   
+### Operation: lookup    
 Please find the comprehensive explanation from HL7 here: https://hl7.org/fhir/codesystem-operation-lookup.html 
 
 `$lookup` turns a _technical code_ into _human-understandable information_ - names, translations, and meanings - so both people and systems know exactly what that code represents.

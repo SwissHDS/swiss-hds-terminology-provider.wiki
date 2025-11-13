@@ -1,5 +1,3 @@
-# Use-Cases for Terminology Servers
-
 Since the usage of Terminology Servers are kind of specific to the semantic interoperability between multiple systems, we will introduce some Use-Cases which do need specific terminology functions ($operation).
 The following Use-Cases are mentioned in multiple sources, which are: 
 - https://www.devdays.com/wp-content/uploads/2021/12/Jim-Steel-FHIR-Terminology-Service-APIs-DevDays-2019-Redmond.pdf

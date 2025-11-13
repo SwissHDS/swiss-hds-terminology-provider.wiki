@@ -1,7 +1,4 @@
-# FHIR Terminology Resources
-
-The following sections will introduce FHIR Terminology Resources with examples and operations in depth. If you want to go through the specified version of HL7, follow this link: https://hl7.org/fhir/terminology-module.html
-
+The following sections will introduce FHIR Terminology Resources with examples and operations in detail. If you want to go through the specified version of HL7, follow this link: https://hl7.org/fhir/terminology-module.html
 
 ## Value Sets
 

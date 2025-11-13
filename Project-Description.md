@@ -13,7 +13,8 @@ In a final stage, the HAPI-Server shall be extended to serve
 - code systems 
 - concept maps
 - value sets with compose and extension    
+
 In addition, it shall use the above resources during the validation of codes against value sets with compose and expansion.   
  
 ### Swiss extensions
-During the project it's planned to integrate the already existing Swiss ValueSets for the EPD as well as the SNOMED CT - Swiss Extension codes. Those terminologies are going to be imported and deployed with the MVP solution. Any support for uploading own terminologies will be not included yet. 
+During the project it's planned to integrate the already existing Swiss ValueSets for the EPD as well as the SNOMED CT - Swiss Extension codes. Those terminologies are going to be imported and deployed with the MVP solution. Any technical support for uploading own terminologies will not be implemented, yet. 

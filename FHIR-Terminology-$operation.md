@@ -65,7 +65,7 @@ Please find the comprehensive explanation from HL7 here: https://hl7.org/fhir/co
 ### Operation: expand    
 Please find the comprehensive explanation from HL7 here: https://hl7.org/fhir/valueset-operation-expand.html
 
-Additionally, take a look at the more detailed description here: 
+Additionally, take a look at the more detailed description here: [FHIR Terminology Resources - ValueSet, expand](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-Resources#value-set-expansion)
 
 `$expand` operation takes a ValueSet (a rule or group of codes) and lists all the actual codes it contains. 
 
@@ -89,7 +89,7 @@ App-->>User: Goes through all the listed entires in the dropdown and chooses the
 ### Operation: validate-code    
 Please find the comprehensive explanation from HL7 here: https://hl7.org/fhir/valueset-operation-validate-code.html
 
-Additionally, take a look at the more detailed description here: 
+Additionally, take a look at the more detailed description here: [FHIR Terminology Resources - ValueSet, validate-code](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-Resources#value-set-expansion)
 
 `$validate-code` operation for a ValueSet checks whether a specific code is part of that predefined list of allowed codes.
 

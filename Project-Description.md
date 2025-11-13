@@ -1,5 +1,3 @@
-# Project Description
-
 As the first developed service for the Swiss Health Data Space, a terminology server shall be implemented. The project focuses on creating an MVP which can be used in first showcases to support semantic and syntactic interoperability in the Swiss Health Data Space as well as for interested projects in the Swiss Healthcare System. 
 
 Hence, it's not planned to be fully compatible with requirements from https://build.fhir.org/ig/HL7/fhir-tx-ecosystem-ig/index.html in the beginning.

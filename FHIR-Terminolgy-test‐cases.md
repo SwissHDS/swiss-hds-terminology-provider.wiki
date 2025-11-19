@@ -1,5 +1,16 @@
 This section includes all `simple-test` and `metadata` tests from the [FHIR Terminology Ecosystem IG](https://build.fhir.org/ig/HL7/fhir-tx-ecosystem-ig/testcases.html). The goal of this page table is to provide an overview of the test cases with their content (see hyperlinks) and Use-Cases. Within "Current swissHTP Results" the current state of the [swiss-hds-terminology-provider](https://github.com/SwissHDS/swiss-hds-terminolgy-provider) (swissHTP) implementation is represented. 
 
+## Test setup
+The test from the Ecosystem IG are build on multiple components. For the `simple-tests` one `SimpleCodeSystem` exists. This system is used for all tests (not metadata!). Most of the tests for `$expand` use a derived ValueSet from the `SimpleCodeSystem`. This ValueSet, together with the third component `ExpansionParameter` then is used as the Test-Input.   
+For each test, the setup looks like this: 
+
+```mermaid
+ flowchart TD
+            B(SimpleValueSet) --> |derives from| A[SimpleCodeSystem] 
+            B --> C(Test Input)
+            D(ExpansionParameter) --> C
+```
+
 ## Overview test-cases
 
 | **Name**                  | **Operation** | **Description**                                                                                                                                                                  | **Use Case**                                                                                                                                                                                                                                                                                                                                         | **Test Content**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

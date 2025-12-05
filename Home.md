@@ -10,3 +10,5 @@ Welcome to SwissHDS Terminology-Provider-Service. This wiki includes relevant in
 | [FHIR Terminology Resources](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-Resources)    | Introduction in Terminology Resources like CodeSystem, ValueSet, ConceptMap                       |
 | [FHIR Terminology $operation](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminology-$operation)     | Short overview of the main functionalities of a terminology server which are specified by FHIR.   |
 |[Test Cases](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/FHIR-Terminolgy-test%E2%80%90cases)| Includes a overview of the test-cases from FHIR Terminology Ecosystem IG |
+
+Since all information are publicly available, please find the meeting minutes and agendas here: [Meeting Notes](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/Meeting-Notes)

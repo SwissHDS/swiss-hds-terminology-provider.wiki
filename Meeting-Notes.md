@@ -16,3 +16,5 @@ __Goal:__ This meeting is scheduled to present the current state of development 
 |09.15 - 09.45| Open Discussion of needs and expectations|
 |09.45 - 10.00| Conclusion and Outlook|
 
+**Survey Results:**
+We published the survey results (which belong to the meeting of the 15.12.2025) here: [Survey results](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/Survey-Results)

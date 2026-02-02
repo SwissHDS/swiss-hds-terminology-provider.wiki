@@ -1,0 +1,1 @@
+As the first developed service for the Swiss Health Data Space, a terminology server shall be implemented. The project focuses on creating an MVP which can be used in first showcases to support semantic and syntactic interoperability in the Swiss Health Data Space as well as for interested projects in the Swiss Healthcare System. 

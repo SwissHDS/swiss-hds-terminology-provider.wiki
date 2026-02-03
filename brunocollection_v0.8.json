@@ -1,0 +1,1769 @@
+{
+  "name": "Swiss HDS Terminology Provider - Bruno",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "Basic Examples",
+      "filename": "Basic Examples",
+      "root": {
+        "request": {
+          "auth": {
+            "mode": "inherit"
+          }
+        },
+        "docs": "This folder contains basic examples to query CodeSystems, ValueSets and ConceptMaps",
+        "meta": {
+          "name": "Basic Examples"
+        }
+      },
+      "items": [
+        {
+          "type": "folder",
+          "name": "CodeSystem",
+          "filename": "CodeSystem",
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "CodeSystem"
+            }
+          },
+          "items": [
+            {
+              "type": "folder",
+              "name": "Operations",
+              "filename": "Operations",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Operations"
+                }
+              },
+              "items": [
+                {
+                  "type": "folder",
+                  "name": "$lookup",
+                  "filename": "$lookup",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$lookup"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "$lookup a code",
+                      "filename": "$lookup a code.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "system",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "56265001",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "_format",
+                            "value": "json",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {
+                          "res": "test(\"Status code is 200\", function () {\n    expect(res.getStatus()).to.equal(200);\n});\ntest(\"Result is \" + bru.getEnvVar(\"prod_conformance_experimental\"), function () {\n    var jsonData = res.getBody();\n    expect(jsonData.experimental).to.eql(bru.getEnvVar(\"prod_conformance_experimental\")=='true');\n});\n"
+                        },
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$lookup using a Coding",
+                      "filename": "$lookup using a Coding.bru",
+                      "seq": 4,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$lookup",
+                        "method": "POST",
+                        "headers": [],
+                        "params": [],
+                        "body": {
+                          "mode": "json",
+                          "json": "{\n  \"resourceType\": \"Parameters\",\n  \"parameter\": [\n    {\n      \"name\": \"coding\",\n      \"valueCoding\": {\n        \"system\": \"http://snomed.info/sct\",\n        \"code\": \"440545006\"\n      }\n    },\n    {\n      \"name\": \"property\",\n      \"valueString\": \"inactive\"\n    }\n  ]\n}",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "[https://www.hl7.org/fhir/datatypes.html#codesystem](https://www.hl7.org/fhir/datatypes.html#codesystem)",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $lookup a code from a specific SNOMED version",
+                      "filename": "NS_ $lookup a code from a specific SNOMED version.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json&version=http://snomed.info/sct/83821000000107/version/20211222",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "system",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "56265001",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "_format",
+                            "value": "json",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "version",
+                            "value": "http://snomed.info/sct/83821000000107/version/20211222",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {
+                          "res": "test(\"Status code is 200\", function () {\n    expect(res.getStatus()).to.equal(200);\n});\ntest(\"Result is \" + bru.getEnvVar(\"prod_conformance_experimental\"), function () {\n    var jsonData = res.getBody();\n    expect(jsonData.experimental).to.eql(bru.getEnvVar(\"prod_conformance_experimental\")=='true');\n});\n"
+                        },
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $lookup specific properties of a code",
+                      "filename": "NS_ $lookup specific properties of a code.bru",
+                      "seq": 3,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json&property=inactive&property=display",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "system",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "56265001",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "_format",
+                            "value": "json",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "property",
+                            "value": "inactive",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "property",
+                            "value": "display",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "name": "$subsumes",
+                  "filename": "$subsumes",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$subsumes"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "Test subsumption between two codes, not-subsumed",
+                      "filename": "Test subsumption between two codes, not-subsumed.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$subsumes?system=http://snomed.info/sct&codeA=107963000&codeB=440545006",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "system",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "codeA",
+                            "value": "107963000",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "codeB",
+                            "value": "440545006",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "Test subsumption between two codes, subsumes",
+                      "filename": "Test subsumption between two codes, subsumes.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$subsumes?system=http://snomed.info/sct&codeA=107963000&codeB=63816008",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "system",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "codeA",
+                            "value": "107963000",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "codeB",
+                            "value": "63816008",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "name": "$validate-code",
+                  "filename": "$validate-code",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$validate-code"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "Validate code in CodeSystem, invalid",
+                      "filename": "Validate code in CodeSystem, invalid.bru",
+                      "seq": 3,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-glas&display=Double foothold on glass/cup",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://hl7.org/fhir/feeding-device",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "handhold-glas",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "display",
+                            "value": "Double foothold on glass/cup",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "Validate code in CodeSystem, valid, wrong display",
+                      "filename": "Validate code in CodeSystem, valid, wrong display.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-cup&display=Double foothold on glass/cup",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://hl7.org/fhir/feeding-device",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "handhold-cup",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "display",
+                            "value": "Double foothold on glass/cup",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "Validate code in CodeSystem, valid",
+                      "filename": "Validate code in CodeSystem, valid.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-cup&display=Double handhold on glass/cup",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://hl7.org/fhir/feeding-device",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "handhold-cup",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "display",
+                            "value": "Double handhold on glass/cup",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Read",
+              "filename": "Read",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Read"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Read a CodeSystem",
+                  "filename": "Read a CodeSystem.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/CodeSystem/1101",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Search",
+              "filename": "Search",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Search"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Search all CodeSystems with specified name returning summary",
+                  "filename": "Search all CodeSystems with specified name returning summary.bru",
+                  "seq": 2,
+                  "request": {
+                    "url": "{{terminologyServer}}/CodeSystem?name=Ch&_summary=true",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "name",
+                        "value": "Ch",
+                        "type": "query",
+                        "enabled": true
+                      },
+                      {
+                        "name": "_summary",
+                        "value": "true",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                },
+                {
+                  "type": "http",
+                  "name": "Search all CodeSystems with specified name returning the whole content",
+                  "filename": "Search all CodeSystems with specified name returning the whole content.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/CodeSystem?name=CH",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "name",
+                        "value": "CH",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Common Search Parameters",
+          "filename": "Common Search Parameters",
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "Common Search Parameters"
+            }
+          },
+          "items": [
+            {
+              "type": "folder",
+              "name": "Count",
+              "filename": "Count",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Count"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Search all CodeSystems, limiting the number of results returned",
+                  "filename": "Search all CodeSystems, limiting the number of results returned.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/CodeSystem?_count=300",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "_count",
+                        "value": "300",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Format",
+              "filename": "Format",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Format"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Read a CodeSystem requesting the XML format",
+                  "filename": "Read a CodeSystem requesting the XML format.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/CodeSystem/1101?_format=xml",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "_format",
+                        "value": "xml",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "[https://www.hl7.org/fhir/xml.html](https://www.hl7.org/fhir/xml.html)",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Concept Maps",
+          "filename": "Concept Maps",
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "Concept Maps"
+            }
+          },
+          "items": [
+            {
+              "type": "folder",
+              "name": "Operations",
+              "filename": "Operations",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "docs": "http://hl7.org/fhir/R4/conceptmap.html\n\nhttps://ontoserver.csiro.au/docs/6/api-fhir-conceptmap.html",
+                "meta": {
+                  "name": "Operations"
+                }
+              },
+              "items": [
+                {
+                  "type": "folder",
+                  "name": "$translate",
+                  "filename": "$translate",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$translate"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "$translate from SNOMED to HL7, NO match found",
+                      "filename": "$translate from SNOMED to HL7, NO match found.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/ConceptMap/$translate?code=17621004&sourceSystem=http://snomed.info/sct&targetSystem=http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "code",
+                            "value": "17621004",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "sourceSystem",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "targetSystem",
+                            "value": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$translate from SNOMED to HL7, match found",
+                      "filename": "$translate from SNOMED to HL7, match found.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/ConceptMap/$translate?code=17621005&sourceSystem=http://snomed.info/sct&targetSystem=http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "code",
+                            "value": "17621005",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "sourceSystem",
+                            "value": "http://snomed.info/sct",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "targetSystem",
+                            "value": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Read",
+              "filename": "Read",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Read"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Read a specific version of a ConceptMap",
+                  "filename": "Read a specific version of a ConceptMap.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/ConceptMap/1151/_history/1?_format=application/fhir+xml",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "_format",
+                        "value": "application/fhir+xml",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "Note: when working with versions it is important to check they are still valid.",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Search",
+              "filename": "Search",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Search"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Search all ConceptMaps for text contained in name",
+                  "filename": "Search all ConceptMaps for text contained in name.bru",
+                  "seq": 2,
+                  "request": {
+                    "url": "{{terminologyServer}}/ConceptMap?name:contains=docu&_count=10",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "name",
+                        "value": "contains: docu",
+                        "type": "query",
+                        "enabled": true
+                      },
+                      {
+                        "name": "_count",
+                        "value": "10",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                },
+                {
+                  "type": "http",
+                  "name": "Search all ConceptMaps",
+                  "filename": "Search all ConceptMaps.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/ConceptMap?_count=10",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "_count",
+                        "value": "10",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "Server",
+          "filename": "Server",
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "Server"
+            }
+          },
+          "items": [
+            {
+              "type": "http",
+              "name": "Server Capabilities",
+              "filename": "Server Capabilities.bru",
+              "seq": 1,
+              "request": {
+                "url": "{{terminologyServer}}/metadata?mode=terminology",
+                "method": "GET",
+                "headers": [],
+                "params": [
+                  {
+                    "name": "mode",
+                    "value": "terminology",
+                    "type": "query",
+                    "enabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "none",
+                  "formUrlEncoded": [],
+                  "multipartForm": [],
+                  "file": []
+                },
+                "script": {},
+                "vars": {},
+                "assertions": [],
+                "tests": "",
+                "docs": "",
+                "auth": {
+                  "mode": "inherit"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "ValueSet",
+          "filename": "ValueSet",
+          "root": {
+            "request": {
+              "auth": {
+                "mode": "inherit"
+              }
+            },
+            "meta": {
+              "name": "ValueSet"
+            }
+          },
+          "items": [
+            {
+              "type": "folder",
+              "name": "Operations",
+              "filename": "Operations",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Operations"
+                }
+              },
+              "items": [
+                {
+                  "type": "folder",
+                  "name": "$expand",
+                  "filename": "$expand",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$expand"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "$expand ValueSet just summary",
+                      "filename": "$expand ValueSet just summary.bru",
+                      "seq": 4,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/1005/$expand?_summary=true",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "_summary",
+                            "value": "true",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$expand explicit ValueSet Return All properties",
+                      "filename": "$expand explicit ValueSet Return All properties.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/1003/$expand?property=*",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "property",
+                            "value": "*",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$expand explicit ValueSet",
+                      "filename": "$expand explicit ValueSet.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/1006/$expand",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $expand ValueSet with designations",
+                      "filename": "NS_ $expand ValueSet with designations.bru",
+                      "seq": 5,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/1005/$expand?includeDesignations=true&count=2",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "includeDesignations",
+                            "value": "true",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "count",
+                            "value": "2",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $expand a specific version of ValueSet",
+                      "filename": "NS_ $expand a specific version of ValueSet.bru",
+                      "seq": 6,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$expand?url=http://snomed.info/sct/83821000000107/version/20211124?fhir_vs&filter=ESRD",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://snomed.info/sct/83821000000107/version/20211124?fhir_vs",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "filter",
+                            "value": "ESRD",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "force-system-version",
+                            "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                            "type": "query",
+                            "enabled": false
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "Note: when working with versions it is important to check they are still valid.",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $expand explicit ValueSet Return Specific Property",
+                      "filename": "NS_ $expand explicit ValueSet Return Specific Property.bru",
+                      "seq": 3,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/feeding-device/$expand?property=effectiveTime",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "property",
+                            "value": "effectiveTime",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: $expand using regex",
+                      "filename": "NS_ $expand using regex.bru",
+                      "seq": 8,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$expand",
+                        "method": "POST",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "force-system-version",
+                            "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                            "type": "query",
+                            "enabled": false
+                          }
+                        ],
+                        "body": {
+                          "mode": "json",
+                          "json": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"valueSet\",\n            \"resource\": {\n                \"resourceType\": \"ValueSet\",\n                \"compose\": {\n                    \"include\": [\n                        {\n                            \"system\": \"urn:oid:2.16.756.5.30.1.127.3.10.10\",\n                            \"filter\": [\n                                {\n                                    \"property\": \"code\",\n                                    \"op\": \"regex\",\n                                    \"value\": \".\"\n                                }\n                            ]\n                        }\n                    ]\n                }\n            }\n        },\n        {\n            \"name\": \"count\",\n            \"valueInteger\": 100\n        }\n    ]\n}",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "[https://www.hl7.org/fhir/valueset-operation-expand.html](https://www.hl7.org/fhir/valueset-operation-expand.html)",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "NS: Too expensive $expand",
+                      "filename": "NS_ Too expensive $expand.bru",
+                      "seq": 7,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$expand?url=http://snomed.info/sct/2011000195101?fhir_vs",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://snomed.info/sct/2011000195101?fhir_vs",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "force-system-version",
+                            "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                            "type": "query",
+                            "enabled": false
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "[https://www.hl7.org/fhir/valueset-operation-expand.html](https://www.hl7.org/fhir/valueset-operation-expand.html)",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "folder",
+                  "name": "$validate-code",
+                  "filename": "$validate-code",
+                  "root": {
+                    "request": {
+                      "auth": {
+                        "mode": "inherit"
+                      }
+                    },
+                    "meta": {
+                      "name": "$validate-code"
+                    }
+                  },
+                  "items": [
+                    {
+                      "type": "http",
+                      "name": "$validate CodeableConcept",
+                      "filename": "$validate CodeableConcept.bru",
+                      "seq": 3,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$validate-code",
+                        "method": "POST",
+                        "headers": [],
+                        "params": [],
+                        "body": {
+                          "mode": "json",
+                          "json": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"url\",\n            \"valueUri\": \"http://hl7.org/fhir/ValueSet/feeding-device\"\n        },\n        {\n            \"name\": \"codeableConcept\",\n            \"valueCodeableConcept\": {\n                \"coding\": [\n                    {\n                        \"code\": \"sippy-valve\",\n                        \"system\": \"http://hl7.org/fhir/feeding-device\",\n                        \"display\": \"Sippy cup with valve\"\n                    }\n                ]\n            }\n        }\n    ]\n}",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "[http://hl7.org/fhir/datatypes.html#CodeableConcept](http://hl7.org/fhir/datatypes.html#CodeableConcept)",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$validate-code of a ValueSet on the server, invalid",
+                      "filename": "$validate-code of a ValueSet on the server, invalid.bru",
+                      "seq": 2,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$validate-code?url=http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode&code=urn:che:epr:ch-emer:mtp:2024&system=urn:oid:2.16.756.5.30.1.127.3.10.10",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "urn:che:epr:ch-emer:mtp:2024",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "system",
+                            "value": "urn:oid:2.16.756.5.30.1.127.3.10.10",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    },
+                    {
+                      "type": "http",
+                      "name": "$validate-code of a ValueSet on the server, valid",
+                      "filename": "$validate-code of a ValueSet on the server, valid.bru",
+                      "seq": 1,
+                      "request": {
+                        "url": "{{terminologyServer}}/ValueSet/$validate-code?url=http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode&code=urn:che:epr:ch-emed:mtp:2024&system=urn:oid:2.16.756.5.30.1.127.3.10.10",
+                        "method": "GET",
+                        "headers": [],
+                        "params": [
+                          {
+                            "name": "url",
+                            "value": "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "code",
+                            "value": "urn:che:epr:ch-emed:mtp:2024",
+                            "type": "query",
+                            "enabled": true
+                          },
+                          {
+                            "name": "system",
+                            "value": "urn:oid:2.16.756.5.30.1.127.3.10.10",
+                            "type": "query",
+                            "enabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "none",
+                          "formUrlEncoded": [],
+                          "multipartForm": [],
+                          "file": []
+                        },
+                        "script": {},
+                        "vars": {},
+                        "assertions": [],
+                        "tests": "",
+                        "docs": "",
+                        "auth": {
+                          "mode": "inherit"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "folder",
+              "name": "Search",
+              "filename": "Search",
+              "root": {
+                "request": {
+                  "auth": {
+                    "mode": "inherit"
+                  }
+                },
+                "meta": {
+                  "name": "Search"
+                }
+              },
+              "items": [
+                {
+                  "type": "http",
+                  "name": "Search all ValueSets by name",
+                  "filename": "Search all ValueSets by name.bru",
+                  "seq": 2,
+                  "request": {
+                    "url": "{{terminologyServer}}/ValueSet?name=DocumentEntryEventCodeList",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "name",
+                        "value": "DocumentEntryEventCodeList",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                },
+                {
+                  "type": "http",
+                  "name": "Search all ValueSets, return summarised results",
+                  "filename": "Search all ValueSets, return summarised results.bru",
+                  "seq": 3,
+                  "request": {
+                    "url": "{{terminologyServer}}/ValueSet?name=Document&_summary=true",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "name",
+                        "value": "Document",
+                        "type": "query",
+                        "enabled": true
+                      },
+                      {
+                        "name": "_summary",
+                        "value": "true",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                },
+                {
+                  "type": "http",
+                  "name": "Search all ValueSets",
+                  "filename": "Search all ValueSets.bru",
+                  "seq": 1,
+                  "request": {
+                    "url": "{{terminologyServer}}/ValueSet?_count=10",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "_count",
+                        "value": "10",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                },
+                {
+                  "type": "http",
+                  "name": "Search all valuesets with token",
+                  "filename": "Search all valuesets with token.bru",
+                  "seq": 4,
+                  "request": {
+                    "url": "{{terminologyServer}}/ValueSet?title:contains=Deletion",
+                    "method": "GET",
+                    "headers": [],
+                    "params": [
+                      {
+                        "name": "title",
+                        "value": "contains: Deletion",
+                        "type": "query",
+                        "enabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "none",
+                      "formUrlEncoded": [],
+                      "multipartForm": [],
+                      "file": []
+                    },
+                    "script": {},
+                    "vars": {},
+                    "assertions": [],
+                    "tests": "",
+                    "docs": "",
+                    "auth": {
+                      "mode": "inherit"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "activeEnvironmentUid": "sdnnpl000000000000000",
+  "environments": [
+    {
+      "variables": [
+        {
+          "name": "terminologyServer",
+          "value": "http://localhost:8080/fhir",
+          "type": "text",
+          "enabled": true,
+          "secret": false
+        }
+      ],
+      "name": "local"
+    }
+  ],
+  "root": {
+    "request": {
+      "auth": {
+        "mode": "apikey",
+        "apikey": {
+          "key": "X-API-KEY",
+          "value": "9e1cac58-0dfd-4fdd-ba84-5d29e8b0e204",
+          "placement": "header"
+        }
+      },
+      "vars": {
+        "req": [
+          {
+            "name": "terminologyServer",
+            "value": "",
+            "enabled": true,
+            "local": false,
+            "uid": "5ib7ri000000000000000"
+          }
+        ]
+      }
+    },
+    "docs": "# Swiss HDS Terminology Provider - Request Examples\n\nWelcome to the collection of http-request examples providing insights on how to use the terminology provider. Since the server is based on HL7 FHIR® it is recommended to go through the offical documentation before heading straight into this collection.\n\nThe collection contains basic examples for:\n\n1. CodeSystem\n    \n2. ValueSets\n    \n3. ConceptMaps\n    \n4. Server\n    \n\nFeel free to use the examples to get a first look and feel of the terminology provider.\n\n### Getting started\n\nThe variable `terminologyServer` is per default set to ??? to query the Swiss HDS Terminology Provider. You can use this collection to interact with other FHIR terminology server by changing the `terminologyServer`variable. (Use the tab \"Variables\" in the navigation above).\n\nMake sure that the Authorization is activated and a registered API-Token is entered (See \"Authorization\" Tab above) as all requests using `write` operations need to be secured by an API-KEY.\n\n### Credits\n\nThis postman collection is inspired by the NHS®. Source: [https://digital.nhs.uk/services/terminology-server](https://digital.nhs.uk/services/terminology-server)",
+    "meta": {
+      "name": "Swiss HDS Terminology Provider"
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Swiss HDS Terminology Provider - Bruno",
+    "type": "collection",
+    "size": 0.016775,
+    "filesCount": 59
+  }
+}

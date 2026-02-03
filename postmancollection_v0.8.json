@@ -1,0 +1,1246 @@
+{
+  "info": {
+    "_postman_id": "fc167c72-343c-4682-a43a-76c7c6b1d8bd",
+    "name": "Swiss HDS Terminology Provider",
+    "description": "# Swiss HDS Terminology Provider - Request Examples\n\nWelcome to the collection of http-request examples providing insights on how to use the terminology provider. Since the server is based on HL7 FHIR® it is recommended to go through the offical documentation before heading straight into this collection.\n\nThe collection contains basic examples for:\n\n1. CodeSystem\n    \n2. ValueSets\n    \n3. ConceptMaps\n    \n4. Server\n    \n\nFeel free to use the examples to get a first look and feel of the terminology provider.\n\n### Getting started\n\nThe variable `terminologyServer` is per default set to ??? to query the Swiss HDS Terminology Provider. You can use this collection to interact with other FHIR terminology server by changing the `terminologyServer`variable. (Use the tab \"Variables\" in the navigation above).\n\nMake sure that the Authorization is activated and a registered API-Token is entered (See \"Authorization\" Tab above) as all requests using `write` operations need to be secured by an API-KEY.\n\n### Credits\n\nThis postman collection is inspired by the NHS®. Source: [https://digital.nhs.uk/services/terminology-server](https://digital.nhs.uk/services/terminology-server)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41789892"
+  },
+  "item": [
+    {
+      "name": "Basic Examples",
+      "item": [
+        {
+          "name": "CodeSystem",
+          "item": [
+            {
+              "name": "Read",
+              "item": [
+                {
+                  "name": "Read a CodeSystem",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/CodeSystem/1101",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "CodeSystem",
+                        "1101"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Search",
+              "item": [
+                {
+                  "name": "Search all CodeSystems with specified name returning the whole content",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          ""
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/CodeSystem?name=CH",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "CodeSystem"
+                      ],
+                      "query": [
+                        {
+                          "key": "name",
+                          "value": "CH"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Search all CodeSystems with specified name returning summary",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          ""
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/CodeSystem?name=Ch&_summary=true",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "CodeSystem"
+                      ],
+                      "query": [
+                        {
+                          "key": "name",
+                          "value": "Ch"
+                        },
+                        {
+                          "key": "_summary",
+                          "value": "true"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Operations",
+              "item": [
+                {
+                  "name": "$lookup",
+                  "item": [
+                    {
+                      "name": "$lookup a code",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "pm.test(\"Status code is 200\", function () {",
+                              "    pm.response.to.have.status(200);",
+                              "});",
+                              "pm.test(\"Result is \" + pm.environment.get(\"prod_conformance_experimental\"), function () {",
+                              "    var jsonData = pm.response.json();",
+                              "    pm.expect(jsonData.experimental).to.eql(pm.environment.get(\"prod_conformance_experimental\")=='true');",
+                              "});",
+                              ""
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$lookup"
+                          ],
+                          "query": [
+                            {
+                              "key": "system",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "code",
+                              "value": "56265001"
+                            },
+                            {
+                              "key": "_format",
+                              "value": "json"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $lookup a code from a specific SNOMED version",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "pm.test(\"Status code is 200\", function () {",
+                              "    pm.response.to.have.status(200);",
+                              "});",
+                              "pm.test(\"Result is \" + pm.environment.get(\"prod_conformance_experimental\"), function () {",
+                              "    var jsonData = pm.response.json();",
+                              "    pm.expect(jsonData.experimental).to.eql(pm.environment.get(\"prod_conformance_experimental\")=='true');",
+                              "});",
+                              ""
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json&version=http://snomed.info/sct/83821000000107/version/20211222",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$lookup"
+                          ],
+                          "query": [
+                            {
+                              "key": "system",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "code",
+                              "value": "56265001"
+                            },
+                            {
+                              "key": "_format",
+                              "value": "json"
+                            },
+                            {
+                              "key": "version",
+                              "value": "http://snomed.info/sct/83821000000107/version/20211222"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $lookup specific properties of a code",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              ""
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$lookup?system=http://snomed.info/sct&code=56265001&_format=json&property=inactive&property=display",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$lookup"
+                          ],
+                          "query": [
+                            {
+                              "key": "system",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "code",
+                              "value": "56265001"
+                            },
+                            {
+                              "key": "_format",
+                              "value": "json"
+                            },
+                            {
+                              "key": "property",
+                              "value": "inactive"
+                            },
+                            {
+                              "key": "property",
+                              "value": "display"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$lookup using a Coding",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              ""
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n  \"resourceType\": \"Parameters\",\r\n  \"parameter\": [\r\n    {\r\n      \"name\": \"coding\",\r\n      \"valueCoding\": {\r\n        \"system\": \"http://snomed.info/sct\",\r\n        \"code\": \"440545006\"\r\n      }\r\n    },\r\n    {\r\n      \"name\": \"property\",\r\n      \"valueString\": \"inactive\"\r\n    }\r\n  ]\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$lookup",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$lookup"
+                          ]
+                        },
+                        "description": "[https://www.hl7.org/fhir/datatypes.html#codesystem](https://www.hl7.org/fhir/datatypes.html#codesystem)"
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "$subsumes",
+                  "item": [
+                    {
+                      "name": "Test subsumption between two codes, subsumes",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$subsumes?system=http://snomed.info/sct&codeA=107963000&codeB=63816008",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$subsumes"
+                          ],
+                          "query": [
+                            {
+                              "key": "system",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "codeA",
+                              "value": "107963000"
+                            },
+                            {
+                              "key": "codeB",
+                              "value": "63816008"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Test subsumption between two codes, not-subsumed",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$subsumes?system=http://snomed.info/sct&codeA=107963000&codeB=440545006",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$subsumes"
+                          ],
+                          "query": [
+                            {
+                              "key": "system",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "codeA",
+                              "value": "107963000"
+                            },
+                            {
+                              "key": "codeB",
+                              "value": "440545006"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "$validate-code",
+                  "item": [
+                    {
+                      "name": "Validate code in CodeSystem, valid",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-cup&display=Double handhold on glass/cup",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$validate-code"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://hl7.org/fhir/feeding-device"
+                            },
+                            {
+                              "key": "code",
+                              "value": "handhold-cup"
+                            },
+                            {
+                              "key": "display",
+                              "value": "Double handhold on glass/cup"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Validate code in CodeSystem, valid, wrong display",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-cup&display=Double foothold on glass/cup",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$validate-code"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://hl7.org/fhir/feeding-device"
+                            },
+                            {
+                              "key": "code",
+                              "value": "handhold-cup"
+                            },
+                            {
+                              "key": "display",
+                              "value": "Double foothold on glass/cup"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "Validate code in CodeSystem, invalid",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://hl7.org/fhir/feeding-device&code=handhold-glas&display=Double foothold on glass/cup",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "CodeSystem",
+                            "$validate-code"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://hl7.org/fhir/feeding-device"
+                            },
+                            {
+                              "key": "code",
+                              "value": "handhold-glas"
+                            },
+                            {
+                              "key": "display",
+                              "value": "Double foothold on glass/cup"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ValueSet",
+          "item": [
+            {
+              "name": "Search",
+              "item": [
+                {
+                  "name": "Search all ValueSets",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ValueSet?_count=10",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ValueSet"
+                      ],
+                      "query": [
+                        {
+                          "key": "_count",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Search all ValueSets by name",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ValueSet?name=DocumentEntryEventCodeList",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ValueSet"
+                      ],
+                      "query": [
+                        {
+                          "key": "name",
+                          "value": "DocumentEntryEventCodeList"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Search all ValueSets, return summarised results",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ValueSet?name=Document&_summary=true",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ValueSet"
+                      ],
+                      "query": [
+                        {
+                          "key": "name",
+                          "value": "Document"
+                        },
+                        {
+                          "key": "_summary",
+                          "value": "true"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Search all valuesets with token",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ValueSet?title:contains=Deletion",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ValueSet"
+                      ],
+                      "query": [
+                        {
+                          "key": "title:contains",
+                          "value": "Deletion"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Operations",
+              "item": [
+                {
+                  "name": "$expand",
+                  "item": [
+                    {
+                      "name": "$expand explicit ValueSet",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/1006/$expand",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "1006",
+                            "$expand"
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$expand explicit ValueSet Return All properties",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/1003/$expand?property=*",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "1003",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "property",
+                              "value": "*"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $expand explicit ValueSet Return Specific Property",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/feeding-device/$expand?property=effectiveTime",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "feeding-device",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "property",
+                              "value": "effectiveTime"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$expand ValueSet just summary",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/1005/$expand?_summary=true",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "1005",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "_summary",
+                              "value": "true"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $expand ValueSet with designations",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/1005/$expand?includeDesignations=true&count=2",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "1005",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "includeDesignations",
+                              "value": "true"
+                            },
+                            {
+                              "key": "count",
+                              "value": "2"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $expand a specific version of ValueSet",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$expand?url=http://snomed.info/sct/83821000000107/version/20211124?fhir_vs&filter=ESRD",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://snomed.info/sct/83821000000107/version/20211124?fhir_vs"
+                            },
+                            {
+                              "key": "filter",
+                              "value": "ESRD"
+                            },
+                            {
+                              "key": "force-system-version",
+                              "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                              "disabled": true
+                            }
+                          ]
+                        },
+                        "description": "Note: when working with versions it is important to check they are still valid."
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: Too expensive $expand",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$expand?url=http://snomed.info/sct/2011000195101?fhir_vs",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "force-system-version",
+                              "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                              "disabled": true
+                            },
+                            {
+                              "key": "url",
+                              "value": "http://snomed.info/sct/2011000195101?fhir_vs"
+                            }
+                          ]
+                        },
+                        "description": "[https://www.hl7.org/fhir/valueset-operation-expand.html](https://www.hl7.org/fhir/valueset-operation-expand.html)"
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "NS: $expand using regex",
+                      "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \"resourceType\": \"Parameters\",\n    \"parameter\": [\n        {\n            \"name\": \"valueSet\",\n            \"resource\": {\n                \"resourceType\": \"ValueSet\",\n                \"compose\": {\n                    \"include\": [\n                        {\n                            \"system\": \"urn:oid:2.16.756.5.30.1.127.3.10.10\",\n                            \"filter\": [\n                                {\n                                    \"property\": \"code\",\n                                    \"op\": \"regex\",\n                                    \"value\": \".\"\n                                }\n                            ]\n                        }\n                    ]\n                }\n            }\n        },\n        {\n            \"name\": \"count\",\n            \"valueInteger\": 100\n        }\n    ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$expand",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$expand"
+                          ],
+                          "query": [
+                            {
+                              "key": "force-system-version",
+                              "value": "http://snomed.info/sct/83821000000107%7Chttp://snomed.info/sct/83821000000107/version/20211124",
+                              "disabled": true
+                            }
+                          ]
+                        },
+                        "description": "[https://www.hl7.org/fhir/valueset-operation-expand.html](https://www.hl7.org/fhir/valueset-operation-expand.html)"
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "$validate-code",
+                  "item": [
+                    {
+                      "name": "$validate-code of a ValueSet on the server, valid",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$validate-code?url=http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode&code=urn:che:epr:ch-emed:mtp:2024&system=urn:oid:2.16.756.5.30.1.127.3.10.10",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$validate-code"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode"
+                            },
+                            {
+                              "key": "code",
+                              "value": "urn:che:epr:ch-emed:mtp:2024"
+                            },
+                            {
+                              "key": "system",
+                              "value": "urn:oid:2.16.756.5.30.1.127.3.10.10"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$validate-code of a ValueSet on the server, invalid",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$validate-code?url=http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode&code=urn:che:epr:ch-emer:mtp:2024&system=urn:oid:2.16.756.5.30.1.127.3.10.10",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$validate-code"
+                          ],
+                          "query": [
+                            {
+                              "key": "url",
+                              "value": "http://fhir.ch/ig/ch-term/ValueSet/DocumentEntry.formatCode"
+                            },
+                            {
+                              "key": "code",
+                              "value": "urn:che:epr:ch-emer:mtp:2024"
+                            },
+                            {
+                              "key": "system",
+                              "value": "urn:oid:2.16.756.5.30.1.127.3.10.10"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$validate CodeableConcept",
+                      "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n    \"resourceType\": \"Parameters\",\r\n    \"parameter\": [\r\n        {\r\n            \"name\": \"url\",\r\n            \"valueUri\": \"http://hl7.org/fhir/ValueSet/feeding-device\"\r\n        },\r\n        {\r\n            \"name\": \"codeableConcept\",\r\n            \"valueCodeableConcept\": {\r\n                \"coding\": [\r\n                    {\r\n                        \"code\": \"sippy-valve\",\r\n                        \"system\": \"http://hl7.org/fhir/feeding-device\",\r\n                        \"display\": \"Sippy cup with valve\"\r\n                    }\r\n                ]\r\n            }\r\n        }\r\n    ]\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{terminologyServer}}/ValueSet/$validate-code",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ValueSet",
+                            "$validate-code"
+                          ]
+                        },
+                        "description": "[http://hl7.org/fhir/datatypes.html#CodeableConcept](http://hl7.org/fhir/datatypes.html#CodeableConcept)"
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Concept Maps",
+          "item": [
+            {
+              "name": "Read",
+              "item": [
+                {
+                  "name": "Read a specific version of a ConceptMap",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ConceptMap/1151/_history/1?_format=application/fhir+xml",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ConceptMap",
+                        "1151",
+                        "_history",
+                        "1"
+                      ],
+                      "query": [
+                        {
+                          "key": "_format",
+                          "value": "application/fhir+xml"
+                        }
+                      ]
+                    },
+                    "description": "Note: when working with versions it is important to check they are still valid."
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Search",
+              "item": [
+                {
+                  "name": "Search all ConceptMaps",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ConceptMap?_count=10",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ConceptMap"
+                      ],
+                      "query": [
+                        {
+                          "key": "_count",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Search all ConceptMaps for text contained in name",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/ConceptMap?name:contains=docu&_count=10",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "ConceptMap"
+                      ],
+                      "query": [
+                        {
+                          "key": "name:contains",
+                          "value": "docu"
+                        },
+                        {
+                          "key": "_count",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Operations",
+              "item": [
+                {
+                  "name": "$translate",
+                  "item": [
+                    {
+                      "name": "$translate from SNOMED to HL7, match found",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ConceptMap/$translate?code=17621005&sourceSystem=http://snomed.info/sct&targetSystem=http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ConceptMap",
+                            "$translate"
+                          ],
+                          "query": [
+                            {
+                              "key": "code",
+                              "value": "17621005"
+                            },
+                            {
+                              "key": "sourceSystem",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "targetSystem",
+                              "value": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "$translate from SNOMED to HL7, NO match found",
+                      "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{terminologyServer}}/ConceptMap/$translate?code=17621004&sourceSystem=http://snomed.info/sct&targetSystem=http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+                          "host": [
+                            "{{terminologyServer}}"
+                          ],
+                          "path": [
+                            "ConceptMap",
+                            "$translate"
+                          ],
+                          "query": [
+                            {
+                              "key": "code",
+                              "value": "17621004"
+                            },
+                            {
+                              "key": "sourceSystem",
+                              "value": "http://snomed.info/sct"
+                            },
+                            {
+                              "key": "targetSystem",
+                              "value": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality"
+                            }
+                          ]
+                        }
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ],
+              "description": "http://hl7.org/fhir/R4/conceptmap.html\n\nhttps://ontoserver.csiro.au/docs/6/api-fhir-conceptmap.html"
+            }
+          ]
+        },
+        {
+          "name": "Common Search Parameters",
+          "item": [
+            {
+              "name": "Count",
+              "item": [
+                {
+                  "name": "Search all CodeSystems, limiting the number of results returned",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/CodeSystem?_count=300",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "CodeSystem"
+                      ],
+                      "query": [
+                        {
+                          "key": "_count",
+                          "value": "300"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Format",
+              "item": [
+                {
+                  "name": "Read a CodeSystem requesting the XML format",
+                  "request": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{terminologyServer}}/CodeSystem/1101?_format=xml",
+                      "host": [
+                        "{{terminologyServer}}"
+                      ],
+                      "path": [
+                        "CodeSystem",
+                        "1101"
+                      ],
+                      "query": [
+                        {
+                          "key": "_format",
+                          "value": "xml"
+                        }
+                      ]
+                    },
+                    "description": "[https://www.hl7.org/fhir/xml.html](https://www.hl7.org/fhir/xml.html)"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Server",
+          "item": [
+            {
+              "name": "Server Capabilities",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{terminologyServer}}/metadata?mode=terminology",
+                  "host": [
+                    "{{terminologyServer}}"
+                  ],
+                  "path": [
+                    "metadata"
+                  ],
+                  "query": [
+                    {
+                      "key": "mode",
+                      "value": "terminology"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "This folder contains basic examples to query CodeSystems, ValueSets and ConceptMaps"
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "9e1cac58-0dfd-4fdd-ba84-5d29e8b0e204",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "X-API-KEY",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "terminologyServer",
+      "value": ""
+    }
+  ]
+}

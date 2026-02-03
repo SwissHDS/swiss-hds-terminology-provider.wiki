@@ -3,7 +3,7 @@
 ### Swiss HDS Terminology Server
 
 - [[Introduction]]
-- [[Implementation Roadmap]] 
+- [[Roadmap]] 
 	- [[Releases]]
 - [[Getting Started]]
 - [[Contributor Guide]]

@@ -1,4 +1,4 @@
-## 📚 Navigation
+## Navigation
 
 ### Swiss HDS Terminology Server
 

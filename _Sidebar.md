@@ -20,6 +20,5 @@
 	- [[Uploading Content]]
 - [[Community]]
 	- [[Meetings]]
-        - [[Survey Results]]
-
+	- [[Survey Results]]
 - [[FAQ]]

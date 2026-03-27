@@ -1,0 +1,450 @@
+{
+  "name": "Swiss HDS Terminology Provider - Projectathon 2026",
+  "version": "1",
+  "items": [
+    {
+      "type": "folder",
+      "name": "01_Validate Setup",
+      "filename": "01_Validate Setup",
+      "items": [
+        {
+          "type": "http",
+          "name": "term000_CheckCodeSystem",
+          "filename": "term000_CheckCodeSystem.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/CodeSystem?url=http://snomed.info/sct",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "url",
+                "value": "http://snomed.info/sct",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term000_CheckCodeSystem_01",
+          "filename": "term000_CheckCodeSystem_01.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/CodeSystem/ch-vacd-swissmedic-cs",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term000_CheckCodeSystem_03",
+          "filename": "term000_CheckCodeSystem_03.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/CodeSystem/ch-vacd-myvaccines-cs",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term000_CheckConceptMap",
+          "filename": "term000_CheckConceptMap.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/ConceptMap/ch-vacd-vaccines-sm-sct-cm",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term000_CheckATerminologyProvider",
+          "filename": "term000_CheckTerminologyProvider.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/metadata?mode=terminology",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "mode",
+                "value": "terminology",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term000_CheckValueSet",
+          "filename": "term000_CheckValueSet.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/ValueSet/ch-vacd-vaccines-vs",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "none"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "02_ValueSet",
+      "filename": "02_ValueSet",
+      "items": [
+        {
+          "type": "http",
+          "name": "term001_$expand",
+          "filename": "$expand.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/ValueSet/ch-vacd-vaccines-vs/$expand",
+            "method": "GET",
+            "headers": [],
+            "params": [],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term002_$validate-code",
+          "filename": "$validate-code.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/ValueSet/$validate-code?url=http://fhir.ch/ig/ch-vacd/ValueSet/ch-vacd-vaccines-vs&code=683&system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "url",
+                "value": "http://fhir.ch/ig/ch-vacd/ValueSet/ch-vacd-vaccines-vs",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "code",
+                "value": "683",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "system",
+                "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "03_CodeSystem",
+      "filename": "03_CodeSystem",
+      "items": [
+        {
+          "type": "http",
+          "name": "term004_$lookup",
+          "filename": "$lookup.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/CodeSystem/$lookup?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=711-02&_format=json",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "system",
+                "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "code",
+                "value": "711-02",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "_format",
+                "value": "json",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        },
+        {
+          "type": "http",
+          "name": "term003_$validate-code",
+          "filename": "$validate-code.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=450&display=FSME-Immun CC",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "url",
+                "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "code",
+                "value": "450",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "display",
+                "value": "FSME-Immun CC",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "04_ConceptMap",
+      "filename": "04_ConceptMap",
+      "items": [
+        {
+          "type": "http",
+          "name": "term005_$translate",
+          "filename": "$translate.bru",
+          "seq": 1,
+          "request": {
+            "url": "{{terminologyServer}}/ConceptMap/$translate?code=627&sourceSystem=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&targetSystem=http://snomed.info/sct",
+            "method": "GET",
+            "headers": [],
+            "params": [
+              {
+                "name": "code",
+                "value": "627",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "sourceSystem",
+                "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+                "type": "query",
+                "enabled": true
+              },
+              {
+                "name": "targetSystem",
+                "value": "http://snomed.info/sct",
+                "type": "query",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "mode": "none",
+              "formUrlEncoded": [],
+              "multipartForm": [],
+              "file": []
+            },
+            "script": {},
+            "vars": {},
+            "assertions": [],
+            "tests": "",
+            "docs": "",
+            "auth": {
+              "mode": "inherit"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "activeEnvironmentUid": "1ki5zp900000000000000",
+  "environments": [
+    {
+      "variables": [
+        {
+          "name": "terminologyServer",
+          "value": "http://localhost:8080/fhir",
+          "type": "text",
+          "enabled": true,
+          "secret": false
+        }
+      ],
+      "name": "local"
+    },
+    {
+      "variables": [],
+      "name": "swissHDS terminology provider"
+    }
+  ],
+  "root": {
+    "request": {
+      "auth": {
+        "mode": "apikey",
+        "apikey": {
+          "key": "X-API-KEY",
+          "value": "9e1cac58-0dfd-4fdd-ba84-5d29e8b0e204",
+          "placement": "header"
+        }
+      }
+    }
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "Swiss HDS Terminology Provider - Projectathon 2026",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

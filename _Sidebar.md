@@ -21,4 +21,6 @@
 - [[Community]]
 	- [[Meetings]]
 	- [[Survey Results]]
+- [[Projectathons]]
+	- [[Edition 2026]]
 - [[FAQ]]

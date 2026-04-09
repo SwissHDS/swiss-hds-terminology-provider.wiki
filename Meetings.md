@@ -1,3 +1,14 @@
+### On-Site Community Meeting - Terminology Server (09.04.2026, 03.00 pm) 
+
+__Goal:__ Presenting the current state of MVP Phase development, PoC Use-Cases and information for the next phases. 
+
+**AGENDA:**
+|Time|Topic|
+|------|-------------------------------|
+|03.00 - 03.30| Presentation MVP Phase development|
+|03.30 - 04.10| Presentation PoC Use-Cases|
+|04.10 - 17.00| Apéro & Discussions|
+
 ### Round Table - Terminology Server (16.02.2026, 10.00 am) 
 
 __Goal:__ This meeting is scheduled to present the current state of development to industry partners, as well as to collect feedback and needs. 

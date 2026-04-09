@@ -3,6 +3,10 @@
 ### Swiss HDS Terminology Server
 
 - [[Introduction]]
+	- [[TestCases]]
+	- [[Operations]]
+	- [[Resources]]	
+	- [[UseCases]]
 - [[Roadmap]] 
 	- [[Releases]]
 	- [[Limitations]]

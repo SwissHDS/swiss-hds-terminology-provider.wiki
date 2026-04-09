@@ -3,10 +3,6 @@
 ### Swiss HDS Terminology Server
 
 - [[Home]]
-	- [[TestCases]]
-	- [[Operations]]
-	- [[Resources]]	
-	- [[UseCases]]
 - [[Roadmap]] 
 	- [[Releases]]
 	- [[Limitations]]
@@ -27,4 +23,9 @@
 	- [[Survey Results]]
 - [[Projectathons]]
 	- [[Edition 2026]]
+- [[Content]]
+	- [[TestCases]]
+	- [[Operations]]
+	- [[Resources]]	
+	- [[UseCases]]
 - [[FAQ]]

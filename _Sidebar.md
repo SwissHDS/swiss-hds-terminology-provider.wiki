@@ -2,7 +2,7 @@
 
 ### Swiss HDS Terminology Server
 
-- [[Introduction]]
+- [[Home]]
 	- [[TestCases]]
 	- [[Operations]]
 	- [[Resources]]	

@@ -23,7 +23,7 @@ All tests are stored in one Bruno(Postman)-Collection. The needed http-requests 
 **Prerequisite**  
 - The swissHDS terminology provider is up-and-running
 - The needed CodeSystems, ConceptMaps and ValueSets are imported
-- Collections: [Bruno](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/BrunoSwissHDSTerminologyProviderProjectathon2026.json) & [Postman](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/PostmanSwissHDSTerminologyProviderProjectathon2026.json)
+- Collections: [Bruno](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/v20260423_bruno_SwissTerminologyProvider_Projectathon_2026.yml) & [Postman](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/v20260423_postman_SwissTerminologyProvider_Projectathon_2026.postman_collection.json)
 
 **1. Setup**
 

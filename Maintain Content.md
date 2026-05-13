@@ -36,11 +36,12 @@ _Upload Steps:_
 
 1. Use the sources from the preparation step
 2. Open a preferred terminal  
-3. Enter upload command: `hapi-fhir-cli upload-terminology -d ./swissEditionFull.zip -v r4 -t http://localhost:8080/fhir -u http://snomed.info/sct -hp 'X-SNOMED-CT-VERSION: http%3A%2F%2Fsnomed.info%2Fsct%2F2011000195101%2Fversion%2F20251207' -m SNAPSHOT`
-4. Workaround-Steps: ([Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/38))
-5. Connect to the postgres database and search for SNOMED CT in `trm_codesystem` table. 
-6. Use the `codesystem_pid` to find SNOMED CT in `trm_codesystem_ver` and add the version to the field `cs_version_id`
-7. Restart the swiss terminology provider instance
+3. Enter upload command:   
+`hapi-fhir-cli upload-terminology -d ./swissEditionFull.zip -v r4 -t http://localhost:8080/fhir -u http://snomed.info/sct -hp 'X-SNOMED-CT-VERSION: http%3A%2F%2Fsnomed.info%2Fsct%2F2011000195101%2Fversion%2F20251207' -m SNAPSHOT`
+4. Workaround(!) if `X-SNOMED-VERSION` canot be used: Details see [Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/38)  
+	4.1 Connect to the postgres database and search for SNOMED CT in `trm_codesystem` table.   
+	4.2. Use the `codesystem_pid` to find SNOMED CT in `trm_codesystem_ver` and add the version to the field `cs_version_id`
+5. Restart the swiss terminology provider instance
 
 Make sure to update the paths and urls to support your own setup!  
 
@@ -68,13 +69,13 @@ Uploading ICD-10GM to the Swiss Terminology Server includes the following steps:
 _Sources:_ [bfarm](https://terminologien.bfarm.de/CodeSystem-icd10gm-2024.html)  
 Use latest sources of ICD-10GM. 
 
-_Hint:_ Uploading ICD-10GM requires currently the usage of the already transformed FHIR-JSON. Using the hapi-cli is currently not supported due to missing CLamL support [Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/37#issuecomment-4432955258)  
+_Hint:_ Uploading ICD-10GM requires the usage of the already transformed FHIR-JSON. Using the hapi-cli is currently not supported due to missing CLamL support [Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/37#issuecomment-4432955258)  
 
 _Steps:_   
 
-1. Download ICD-10 sources from the url above
+1. Download ICD-10GM sources from the url above
 2. Extract the FHIR-JSON containing the whole CodeSystem (~40MB)
-3. Use a HTTP Client and `PUT` CodeSystem as followed `HTTP PUT /CodeSystem/icd10gm-2024` (check ICD-10 Version!)
+3. Use a HTTP Client and `PUT` CodeSystem as followed `HTTP PUT http://localhost:8080/fhir/CodeSystem/icd10gm-2024` (check ICD-10 Version!)
 
 Make sure to update the paths and urls to support your own setup!  
 

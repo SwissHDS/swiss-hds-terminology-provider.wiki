@@ -40,7 +40,7 @@ _Upload Steps:_
 `hapi-fhir-cli upload-terminology -d ./swissEditionFull.zip -v r4 -t http://localhost:8080/fhir -u http://snomed.info/sct -hp 'X-SNOMED-CT-VERSION: http%3A%2F%2Fsnomed.info%2Fsct%2F2011000195101%2Fversion%2F20251207' -m SNAPSHOT`
 4. Workaround(!) if `X-SNOMED-VERSION` canot be used: Details see [Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/38)  
 	4.1 Connect to the postgres database and search for SNOMED CT in `trm_codesystem` table.   
-	4.2. Use the `codesystem_pid` to find SNOMED CT in `trm_codesystem_ver` and add the version to the field `cs_version_id`
+	4.2. Use the `codesystem_pid` to find SNOMED CT in `trm_codesystem_ver` and add the URL (decoded) to the field `cs_version_id`
 5. Restart the swiss terminology provider instance
 
 Make sure to update the paths and urls to support your own setup!  

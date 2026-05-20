@@ -12,8 +12,8 @@ Additionally tests for the `Tx Conformity` related to [FHIR Terminology Ecosyste
 Feel free to use the examples to get a first look and feel of the terminology provider.
 
 #### Getting started
-The variable `terminologyServer` is per default set to `http://localhost:8080/fhir` (Link to test instance will be provided as soon as available) to query the Swiss HDS Terminology Provider. You can use this collection to interact with other FHIR terminology server by changing the `terminologyServer`variable.
-Make sure that the Authorization is activated and a registered API-Token is entered (See "Authorization" Tab above) as all requests using write operations need to be secured by an API-KEY.
+The variable `terminologyServer` is per default set to `http://localhost:8080/fhir` (Link to test instance will be provided as soon as available) to query the Swiss Terminology Provider. You can use this collection to interact with other FHIR terminology server by changing the `terminologyServer`variable.
+Make sure that the Authorization is activated and a registered API-Token is entered (See "Authorization" Tab above) as all requests using write operations need to be secured by an API-KEY. Add the Key and use the method `bearer token`.
 
 *Info: Executing the requests with __Bruno__ requires to select the predefined environment!* 
 

@@ -1,6 +1,6 @@
 ## Navigation
 
-### Swiss HDS Terminology Server
+### Swiss Terminology Provider
 
 - [[Home]]
 - [[Roadmap]] 

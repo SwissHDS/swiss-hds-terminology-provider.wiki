@@ -9,3 +9,4 @@ Since the FHIR Terminology Server is tailored for the needs of the SwissHDS as w
 - The $translate parameter `conceptMapVersion` is not fully supported. A second call with a v`conceptMapVersion` including less concepts will still include all known concepts from the version used before. [Issue](https://github.com/SwissHDS/swiss-hds-terminology-provider/issues/34)   
 - The terminology operations $closure, $find-matches and $subsumes are not fully supported. 
 - The terminology operation $expand does not support all FHIR specified IN parameter.
+- As of `22.05.2026` the Swiss Terminology Provider only supports uploading FHIR resources smaller than 2MB via HTTP. This might change in the future.

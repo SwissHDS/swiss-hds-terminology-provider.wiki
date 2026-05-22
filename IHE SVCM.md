@@ -1,10 +1,12 @@
 ### Introduction
+The [IHE SVCM Profile](https://profiles.ihe.net/ITI/SVCM/index.html) "[...] defines a lightweight interface through which healthcare systems may retrieve centrally managed uniform nomenclature and mappings between code systems based on the HL7 Fast Healthcare Interoperability Resources (FHIR) specification". 
 
+We want to be certain wether the current MVP implementation of the Swiss Terminology Provider is compliant to the profile.  
 
 
 ### Report 
-- The Profil defines two Actors: Terminology Consumer and Terminology Repository.
-- The swiss terminology provider can be classified as "Terminology Repository". Requirements specially for "Terminology Consumer" are not analysed. 
+- The profile defines two Actors: Terminology Consumer and Terminology Repository.
+- The Swiss Terminology Provider can be classified as "Terminology Repository". Requirements specially for "Terminology Consumer" are not analyzed. 
 
 To claim support it must perform all transactions labeled "R": 
 
@@ -35,7 +37,7 @@ Link: https://profiles.ihe.net/ITI/SVCM/volume-1.html#1513-svcm-required-actor-g
 Evaluation: 
 - Requirements for the grouped Module "ATNA" ❌
 
--> The deployment of the swiss terminology provider is not evaluated against the "ATNA" requirements. The swiss terminology provider doesn't serve "FHIR AuditEvents" which is requested by "ATNA". On the other hand requirements for "node authentication", "user authentication", "event logging" and "telecom. encryption" should be provided by the current environment of the deployed server. 
+-> The deployment of the swiss terminology provider is not evaluated against the "ATNA" requirements. The Swiss Terminology Provider doesn't serve "FHIR AuditEvents" which is requested by "ATNA". On the other hand requirements for "node authentication", "user authentication", "event logging" and "telecom. encryption" should be provided by the current environment of the deployed server. 
 
 ### Result
 

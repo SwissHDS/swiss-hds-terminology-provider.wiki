@@ -10,3 +10,4 @@ Since the FHIR Terminology Server is tailored for the needs of the SwissHDS as w
 - The terminology operations $closure, $find-matches and $subsumes are not fully supported. 
 - The terminology operation $expand does not support all FHIR specified IN parameter.
 - As of `22.05.2026` the Swiss Terminology Provider only supports uploading FHIR resources smaller than 2MB via HTTP. This might change in the future.
+- As of `22.05.2026` the Swiss Terminology Provider blocks the usage of certain urls in the HTTP request. Those urls are collected and whitelisted as soon as possible. 

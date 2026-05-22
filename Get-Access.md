@@ -1,0 +1,3 @@
+Accessing the Swiss Terminology Provider shall be possible via a public available FHIR API. Within the MVP Phase the availability is limited. A Token needs to be requested at ehealthsuisse. Additionally, a IP blocking is as of 22.05.2026 activated. Hence, interested implementer would need to contact ehealthsuisse to get access. 
+
+How to maintain content as third-party implementer using the Swiss Terminology Provider is mentioned [here](https://github.com/SwissHDS/swiss-hds-terminology-provider/wiki/Get-Access)

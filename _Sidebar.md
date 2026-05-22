@@ -12,7 +12,6 @@
 	- [[Maintain Content]]
 - [[Implementer Guide]]
 	- [[Get Access]]
-	- [[Architecture]]
 	- [[Example Requests]]
 - [[Community]]
 	- [[Meetings]]

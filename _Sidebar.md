@@ -8,7 +8,6 @@
 	- [[Limitations]]
 	- [[IHE SVCM]]
 - [[Contributor Guide]]
-	- [[Project Structure]]
 	- [[Development Setup]]
 	- [[Maintain Content]]
 - [[Implementer Guide]]

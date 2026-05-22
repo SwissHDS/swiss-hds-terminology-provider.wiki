@@ -7,7 +7,6 @@
 	- [[Releases]]
 	- [[Limitations]]
 	- [[IHE SVCM]]
-- [[Getting Started]]
 - [[Contributor Guide]]
 	- [[Project Structure]]
 	- [[Development Setup]]

@@ -1,0 +1,1 @@
+Contributions to the Swiss Terminology Provider are possible. Feel free to propose changes, discuss on topics or hand in ideas using Github issues. Make sure to follow the contribution guidelines of [HAPI-FHIR](https://github.com/hapifhir/hapi-fhir/wiki/Contributing) whenever you create Pull Requests.  

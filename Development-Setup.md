@@ -1,0 +1,1 @@
+Please consult the following [Readme](https://github.com/SwissHDS/swiss-hds-terminology-provider#swiss-terminology-provider-starter-project) to get a brief overview of whats needed to contribute to the Swiss Terminology Provider.

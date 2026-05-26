@@ -20,7 +20,7 @@ Make sure that the Authorization is activated and a registered API-Token is ente
 
 #### Get the Collection here:   
 - [Postman Collection](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/postmancollection_v0.9.json)
-- [Bruno Collection](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/brunocollection_v0.9.json)
+- [Bruno Collection](https://github.com/SwissHDS/swiss-hds-terminolgy-provider/wiki/brunocollection_v0.9.yml)
 
 #### Credits
 This postman collection is inspired by the NHS®. Source: https://digital.nhs.uk/services/terminology-server

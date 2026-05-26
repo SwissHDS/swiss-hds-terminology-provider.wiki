@@ -1,7 +1,7 @@
 {
   "info": {
-    "_postman_id": "7158ba6d-3699-4eac-967d-44de2092fb96",
-    "name": "v20260423_SwissTerminologyProvider - Projectathon 2026",
+    "_postman_id": "f56ddaf8-a5e2-4b65-a107-48fc8b331ca2",
+    "name": "v20260423_SwissTerminologyProvider - Projectathon 2026 Copy 2",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "41789892"
   },
@@ -9,6 +9,32 @@
     {
       "name": "01_Validate Setup",
       "item": [
+        {
+          "name": "term000_CheckATerminologyProvider",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{terminologyServer}}/metadata?mode=terminology?mode=terminology",
+              "host": [
+                "{{terminologyServer}}"
+              ],
+              "path": [
+                "metadata"
+              ],
+              "query": [
+                {
+                  "key": "mode",
+                  "value": "terminology"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
         {
           "name": "term000_CheckCodeSystem",
           "request": {
@@ -93,32 +119,6 @@
               "path": [
                 "ConceptMap",
                 "ch-vacd-vaccines-sm-sct-cm"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "term000_CheckATerminologyProvider",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{terminologyServer}}/metadata?mode=terminology",
-              "host": [
-                "{{terminologyServer}}"
-              ],
-              "path": [
-                "metadata"
-              ],
-              "query": [
-                {
-                  "key": "mode",
-                  "value": "terminology"
-                }
               ]
             }
           },
@@ -218,41 +218,6 @@
       "name": "03_CodeSystem",
       "item": [
         {
-          "name": "term004_$lookup",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{terminologyServer}}/CodeSystem/$lookup?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=711-02&_format=json?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
-              "host": [
-                "{{terminologyServer}}"
-              ],
-              "path": [
-                "CodeSystem",
-                "$lookup"
-              ],
-              "query": [
-                {
-                  "key": "system",
-                  "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs"
-                },
-                {
-                  "key": "code",
-                  "value": "711-02"
-                },
-                {
-                  "key": "_format",
-                  "value": "json?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "term003_$validate-code",
           "request": {
             "auth": {
@@ -261,7 +226,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=450&display=FSME-Immun CC?url=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs",
+              "raw": "{{terminologyServer}}/CodeSystem/$validate-code?url=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=450&display=FSME-Immun CC",
               "host": [
                 "{{terminologyServer}}"
               ],
@@ -280,7 +245,42 @@
                 },
                 {
                   "key": "display",
-                  "value": "FSME-Immun CC?url=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs"
+                  "value": "FSME-Immun CC"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "term004_$lookup",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{terminologyServer}}/CodeSystem/$lookup?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=711-02&_format=json",
+              "host": [
+                "{{terminologyServer}}"
+              ],
+              "path": [
+                "CodeSystem",
+                "$lookup"
+              ],
+              "query": [
+                {
+                  "key": "system",
+                  "value": "http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs"
+                },
+                {
+                  "key": "code",
+                  "value": "711-02"
+                },
+                {
+                  "key": "_format",
+                  "value": "json"
                 }
               ]
             }
@@ -335,16 +335,11 @@
     }
   ],
   "auth": {
-    "type": "apikey",
-    "apikey": [
+    "type": "bearer",
+    "bearer": [
       {
-        "key": "value",
-        "value": "",
-        "type": "string"
-      },
-      {
-        "key": "key",
-        "value": "X-API-KEY",
+        "key": "token",
+        "value": "x",
         "type": "string"
       }
     ]
@@ -376,7 +371,7 @@
   "variable": [
     {
       "key": "terminologyServer",
-      "value": "http://localhost:8080/fhir"
+      "value": "https://swisshds.r.c.bag.admin.ch/terminology/fhir"
     }
   ]
 }

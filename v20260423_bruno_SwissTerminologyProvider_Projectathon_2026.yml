@@ -2,6 +2,16 @@ opencollection: 1.0.0
 info:
   name: v20260423_SwissTerminologyProvider - Projectathon 2026
 config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
   environments:
     - name: local
       variables:
@@ -13,7 +23,24 @@ items:
   - info:
       name: 01_Validate Setup
       type: folder
+      seq: 1
     items:
+      - info:
+          name: term000_CheckATerminologyProvider
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: '{{terminologyServer}}/metadata?mode=terminology'
+          params:
+            - name: mode
+              value: terminology
+              type: query
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
       - info:
           name: term000_CheckCodeSystem
           type: http
@@ -67,22 +94,6 @@ items:
           followRedirects: true
           maxRedirects: 5
       - info:
-          name: term000_CheckATerminologyProvider
-          type: http
-          seq: 1
-        http:
-          method: GET
-          url: '{{terminologyServer}}/metadata?mode=terminology'
-          params:
-            - name: mode
-              value: terminology
-              type: query
-        settings:
-          encodeUrl: true
-          timeout: 0
-          followRedirects: true
-          maxRedirects: 5
-      - info:
           name: term000_CheckValueSet
           type: http
           seq: 1
@@ -97,6 +108,7 @@ items:
   - info:
       name: 02_ValueSet
       type: folder
+      seq: 1
     items:
       - info:
           name: term001_$expand
@@ -145,30 +157,8 @@ items:
   - info:
       name: 03_CodeSystem
       type: folder
+      seq: 1
     items:
-      - info:
-          name: term004_$lookup
-          type: http
-          seq: 1
-        http:
-          method: GET
-          url: '{{terminologyServer}}/CodeSystem/$lookup?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=711-02&_format=json'
-          params:
-            - name: system
-              value: http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs
-              type: query
-            - name: code
-              value: 711-02
-              type: query
-            - name: _format
-              value: json
-              type: query
-          auth: inherit
-        settings:
-          encodeUrl: true
-          timeout: 0
-          followRedirects: true
-          maxRedirects: 5
       - info:
           name: term003_$validate-code
           type: http
@@ -192,9 +182,33 @@ items:
           timeout: 0
           followRedirects: true
           maxRedirects: 5
+      - info:
+          name: term004_$lookup
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: '{{terminologyServer}}/CodeSystem/$lookup?system=http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs&code=711-02&_format=json'
+          params:
+            - name: system
+              value: http://fhir.ch/ig/ch-vacd/CodeSystem/ch-vacd-swissmedic-cs
+              type: query
+            - name: code
+              value: 711-02
+              type: query
+            - name: _format
+              value: json
+              type: query
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
   - info:
       name: 04_ConceptMap
       type: folder
+      seq: 1
     items:
       - info:
           name: term005_$translate
@@ -224,13 +238,11 @@ items:
           maxRedirects: 5
 request:
   auth:
-    type: apikey
-    key: X-API-KEY
-    value: 9e1cac58-0dfd-4fdd-ba84-5d29e8b0e204
-    placement: header
+    type: bearer
+    token: x
   variables:
     - name: terminologyServer
-      value: http://localhost:8080/fhir
+      value: https://swisshds.r.c.bag.admin.ch/terminology/fhir
 bundled: true
 extensions:
   bruno:
@@ -239,5 +251,6 @@ extensions:
       - .git
     presets:
       requestType: http
-    exportedAt: '2026-04-23T06:48:08.153Z'
+      requestUrl: []
+    exportedAt: '2026-05-26T14:28:21.329Z'
     exportedUsing: Bruno

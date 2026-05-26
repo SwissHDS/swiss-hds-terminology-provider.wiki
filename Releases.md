@@ -6,4 +6,4 @@ The MVP-Release contains:
 	2. LOINC (2.82)
 	3. ICD-10-GM (2024)
 	4. CH TERM (3.3.0)
-	5. CH VACD (3.6.0)
+	5. CH VACD (6.0.0)

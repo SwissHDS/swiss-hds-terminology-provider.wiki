@@ -29,7 +29,7 @@ All tests are stored in one Bruno(Postman)-Collection. The needed http-requests 
 
 1. Download the HTTP Collection (either Bruno or Postman)
 2. Open the Collection in a suitable tool. 
-3. Choose the environment `swissHDS terminology provider` and add the variable `terminologyServer` with the value ``TO BE PROVIDED``  
+3. Choose the environment `swissHDS terminology provider` and add the variable `terminologyServer` with the value `shds.r.c.bag.admin.ch/terminology/fhir`
 4. Open the `Settings` and choose `Auth`  
 5. Choose `Bearer token` and a the provided token value (Choose `none` if only GET requests are used!)
 
